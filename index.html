@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভ জন্মদিন এশিকা 💙 Happy Birthday Eshika</title>
+  <!-- Google Fonts for crisp Bengali and elegant English typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-midnight: #030712;
+      --bg-royal: #0a1936;
+      --bg-emerald: #06373a;
+      --gold: #fbbf24;
+      --gold-light: #fde68a;
+      --cyan: #38bdf8;
+      --emerald-glow: #34d399;
+      --rose: #f472b6;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+      --glass-bg: rgba(7, 17, 38, 0.58);
+      --glass-border: rgba(251, 191, 36, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 15%, var(--bg-emerald) 0%, var(--bg-royal) 48%, var(--bg-midnight) 100%);
+      color: var(--text-light);
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fullscreen Interactive Canvas */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: crosshair;
+      display: block;
+    }
+
+    /* Subtle Ambient Vignette Overlay */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 45%, rgba(2, 6, 23, 0.65) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Main Responsive Container */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 820px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none; /* Allows clicking background around card to shoot fireworks */
+    }
+
+    /* Glassmorphic Celebration Card */
+    .celebration-card {
+      pointer-events: auto;
+      position: relative;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 36px 26px 32px;
+      text-align: center;
+      box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.7),
+        inset 0 0 35px rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      animation: cardEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animated Shimmer Border Effect */
+    .celebration-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 30px;
+      padding: 2px;
+      background: linear-gradient(125deg, rgba(251, 191, 36, 0.6), rgba(56, 189, 248, 0.4), rgba(52, 211, 153, 0.6), rgba(244, 114, 182, 0.5));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: borderGlow 6s linear infinite;
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Top Pill & Audio Toggle */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 55, 58, 0.65);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--emerald-glow);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .audio-btn:hover {
+      background: rgba(251, 191, 36, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Main Title */
+    .subtitle-bn {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      font-size: clamp(1.15rem, 3vw, 1.45rem);
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .main-title {
+      font-family: 'Cinzel Decorative', 'Plus Jakarta Sans', serif;
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 10%, #fde68a 45%, #38bdf8 75%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 4px 18px rgba(56, 189, 248, 0.25));
+    }
+
+    /* Interactive Glowing Birthday Cake SVG */
+    .cake-container {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cake-container:hover {
+      transform: scale(1.08);
+    }
+
+    .cake-glow {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.38) 0%, transparent 70%);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08) rotate(2deg); }
+      100% { transform: scale(0.94) rotate(-1deg); }
+    }
+
+    /* Bengali Love Quote Box */
+    .quote-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(10, 25, 54, 0.75), rgba(6, 55, 58, 0.55));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin: 0 auto 22px;
+      max-width: 670px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .quote-icon {
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .bengali-quote {
+      font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      font-size: clamp(1.12rem, 2.8vw, 1.35rem);
+      font-weight: 500;
+      line-height: 1.85;
+      color: #ffffff;
+      margin-bottom: 12px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .english-translation {
+      font-size: clamp(0.88rem, 2.1vw, 0.98rem);
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.6;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+      transition: opacity 0.35s ease;
+    }
+
+    .fade-swap {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Programmer's Romantic Tribute */
+    .tribute-line {
+      font-size: 0.92rem;
+      color: var(--cyan);
+      margin-bottom: 22px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .tribute-line span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Action Buttons Grid */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      border: none;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 48px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-wish {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #030712;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-wish:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.55);
+    }
+
+    .btn-fireworks {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(13, 148, 136, 0.38);
+    }
+
+    .btn-fireworks:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.5);
+    }
+
+    .btn-quote {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+
+    .btn-quote:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Hidden Secret Love Note Revealed on Wish */
+    .secret-note {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-top: 0;
+    }
+
+    .secret-note.revealed {
+      max-height: 240px;
+      opacity: 1;
+      margin-top: 20px;
+    }
+
+    .secret-inner {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(244, 114, 182, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: var(--gold-light);
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* Interactive Hint Footer */
+    .tap-hint {
+      pointer-events: auto;
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: rgba(203, 213, 225, 0.78);
+      text-align: center;
+      background: rgba(3, 7, 18, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 600px) {
+      .celebration-card {
+        padding: 26px 18px 24px;
+        border-radius: 22px;
+      }
+      .quote-card {
+        padding: 18px 14px;
+      }
+      .controls {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive HTML5 Canvas for Fireworks & Floating Hearts -->
+  <canvas id="fireworks-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <div class="stage">
+    <main class="celebration-card">
+      <!-- Top Status & Sound Toggle -->
+      <div class="top-bar">
+        <span class="date-pill">✨ শুভ জন্মদিন • Special Day</span>
+        <button class="audio-btn" id="sound-toggle" aria-label="Toggle Celebratory Melody">
+          <span id="sound-icon">🔇</span> <span id="sound-text">Birthday Chimes</span>
+        </button>
+      </div>
+
+      <!-- Bengali & English Headline -->
+      <div class="subtitle-bn">শুভ জন্মদিন আমার প্রিয়তমা এশিকা 💙</div>
+      <h1 class="main-title">Happy Birthday Eshika</h1>
+
+      <!-- Interactive Glowing Birthday Cake SVG -->
+      <div class="cake-container" id="cake-trigger" title="Tap to blow out the candle & make a wish!">
+        <div class="cake-glow"></div>
+        <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plate -->
+          <ellipse cx="50" cy="86" rx="38" ry="6" fill="#38BDF8" fill-opacity="0.35"/>
+          <!-- Bottom Tier -->
+          <rect x="20" y="62" width="60" height="22" rx="6" fill="#0F766E"/>
+          <path d="M20 68C25 72 30 64 35 68C40 72 45 64 50 68C55 72 60 64 65 68C70 72 75 64 80 68" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Top Tier -->
+          <rect x="28" y="42" width="44" height="20" rx="5" fill="#1D4ED8"/>
+          <path d="M28 47C33 51 38 44 43 47C48 51 52 44 57 47C62 51 67 44 72 47" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Candle -->
+          <rect x="47" y="25" width="6" height="17" rx="2" fill="#F8FAFC"/>
+          <path d="M47 30L53 33M47 36L53 39" stroke="#F472B6" stroke-width="1.5"/>
+          <!-- Animated Flame -->
+          <g class="flame" id="candle-flame">
+            <path d="M50 10C50 10 56 17 56 21C56 24.3137 53.3137 26 50 26C46.6863 26 44 24.3137 44 21C44 17 50 10 50 10Z" fill="#F59E0B"/>
+            <path d="M50 14C50 14 53.5 18.5 53.5 21C53.5 22.933 51.933 24 50 24C48.067 24 46.5 22.933 46.5 21C46.5 18.5 50 14 50 14Z" fill="#FEF08A"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bengali Love Quote Display -->
+      <section class="quote-card" aria-live="polite">
+        <span class="quote-icon">❝</span>
+        <p class="bengali-quote" id="bn-quote">
+          তুমি আমার জীবনের সবচেয়ে সুন্দর অধ্যায়, যার প্রতিটি পাতায় শুধু ভালোবাসা আর মুগ্ধতা লেখা। শুভ জন্মদিন আমার প্রিয়তমা এশিকা—তোমার হাসিতেই আমার পুরো পৃথিবী আলোকিত হয়ে থাকে। 💙✨
+        </p>
+        <p class="english-translation" id="en-quote">
+          "You are the most beautiful chapter of my life, with every page written in love and wonder. Happy Birthday, my dearest Eshika—your smile lights up my entire universe."
+        </p>
+      </section>
+
+      <!-- Programmer's Tribute Line -->
+      <p class="tribute-line">
+        Crafted with infinite lines of love • <span>Forever in my heart — Ghs Julian</span>
+      </p>
+
+      <!-- Interactive Celebration Buttons -->
+      <div class="controls">
+        <button class="btn btn-wish" id="btn-wish">
+          মোমবাতি নেভাও ও উইশ করো 🕯️
+        </button>
+        <button class="btn btn-fireworks" id="btn-fireworks">
+          Grand Fireworks Show 🎆
+        </button>
+        <button class="btn btn-quote" id="btn-next-quote">
+          আরও ভালোবাসার কথা 💌
+        </button>
+      </div>
+
+      <!-- Secret Wish Note Revealed Upon Clicking Make a Wish -->
+      <div class="secret-note" id="secret-note">
+        <div class="secret-inner">
+          🎉 <strong>তোমার সব স্বপ্ন পূরণ হোক, এশিকা!</strong> 🎉<br />
+          আমার জীবনের প্রতিটি কোড, প্রতিটি প্রার্থনা আর প্রতিটি স্পন্দনে শুধু তুমিই আছো। আজকের এই বিশেষ দিনে তোমাকে জানাই অফুরন্ত ভালোবাসা! 💙🌹
+        </div>
+      </div>
+    </main>
+
+    <div class="tap-hint">
+      ✨ আকাশের যেকোনো জায়গায় ট্যাপ বা ক্লিক করে আতশবাজি ফোটাও (Tap anywhere on the night sky for fireworks!)
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 1. ROMANTIC BENGALI LOVE QUOTES COLLECTION
+     */
+    const loveQuotes = [
+      {
+        bn: "তুমি আমার জীবনের সবচেয়ে সুন্দর অধ্যায়, যার প্রতিটি পাতায় শুধু ভালোবাসা আর মুগ্ধতা লেখা। শুভ জন্মদিন আমার প্রিয়তমা এশিকা—তোমার হাসিতেই আমার পুরো পৃথিবী আলোকিত হয়ে থাকে। 💙✨",
+        en: "\"You are the most beautiful chapter of my life, with every page written in love and wonder. Happy Birthday, my dearest Eshika—your smile lights up my entire universe.\""
+      },
+      {
+        bn: "হাজারো তারার ভিড়ে তুমি আমার একমাত্র ধ্রুবতারা। তোমার চোখের মায়ায় আমি প্রতিদিন নতুন করে প্রেমে পড়ি। জন্মদিনের অনেক অনেক শুভেচ্ছা ও ভালোবাসা নিও, এশিকা। 🌙💫",
+        en: "\"Among thousands of stars, you are my only North Star. I fall in love with the magic in your eyes anew every single day. Wishing you endless love on your birthday, Eshika.\""
+      },
+      {
+        bn: "আমার প্রতিটি প্রোগ্রামের সেরা আউটপুট আর জীবনের শ্রেষ্ঠ উপহার হলে তুমি। সারাজীবন এভাবেই আমার পাশে থেকো, আমার হাতটা ধরে রেখো। শুভ জন্মদিন জান! 💻❤️",
+        en: "\"You are the finest output of every program I write and the greatest gift of my life. Stay by my side and hold my hand forever. Happy Birthday, my love!\""
+      },
+      {
+        bn: "বসন্তের সব ফুলের সৌন্দর্যও তোমার একটি মিষ্টি হাসির কাছে হার মানে। তোমার আগামীর প্রতিটি দিন হোক আনন্দময় ও স্বপ্নপূরণের। শুভ জন্মদিন প্রিয় এশিকা। 🌸👑",
+        en: "\"Even the beauty of all spring blossoms fades before one sweet smile of yours. May every tomorrow bring you joy and fulfilled dreams. Happy Birthday, dear Eshika.\""
+      }
+    ];
+
+    let currentQuoteIndex = 0;
+    const bnQuoteEl = document.getElementById("bn-quote");
+    const enQuoteEl = document.getElementById("en-quote");
+
+    function cycleLoveQuote() {
+      bnQuoteEl.classList.add("fade-swap");
+      enQuoteEl.classList.add("fade-swap");
+
+      setTimeout(() => {
+        currentQuoteIndex = (currentQuoteIndex + 1) % loveQuotes.length;
+        bnQuoteEl.textContent = loveQuotes[currentQuoteIndex].bn;
+        enQuoteEl.textContent = loveQuotes[currentQuoteIndex].en;
+
+        bnQuoteEl.classList.remove("fade-swap");
+        enQuoteEl.classList.remove("fade-swap");
+      }, 300);
+    }
+
+    /**
+     * 2. WEB AUDIO API SYNTHESIZED CELEBRATORY CHIMES (OFFLINE & ZERO DEPENDENCIES)
+     */
+    let audioCtx = null;
+    let isSoundEnabled = false;
+    let melodyTimer = null;
+
+    const soundToggleBtn = document.getElementById("sound-toggle");
+    const soundIconEl = document.getElementById("sound-icon");
+    const soundTextEl = document.getElementById("sound-text");
+
+    // Happy Birthday melody notes (frequencies in Hz)
+    const birthdayNotes = [
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.0 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.0 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 0.9 },
+      { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.1 }
+    ];
+    let noteStep = 0;
+
+    function playChimeNote(freq, duration) {
+      if (!audioCtx || !isSoundEnabled) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function playFireworkPopSound() {
+      if (!audioCtx || !isSoundEnabled) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    function startMelodyLoop() {
+      if (melodyTimer) clearTimeout(melodyTimer);
+      function step() {
+        if (!isSoundEnabled) return;
+        const note = birthdayNotes[noteStep];
+        playChimeNote(note.f, note.d);
+        noteStep = (noteStep + 1) % birthdayNotes.length;
+        const pause = noteStep === 0 ? 1800 : note.d * 780;
+        melodyTimer = setTimeout(step, pause);
+      }
+      step();
+    }
+
+    soundToggleBtn.addEventListener("click", () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      isSoundEnabled = !isSoundEnabled;
+      if (isSoundEnabled) {
+        soundIconEl.textContent = "🔊";
+        soundTextEl.textContent = "Chimes On";
+        startMelodyLoop();
+      } else {
+        soundIconEl.textContent = "🔇";
+        soundTextEl.textContent = "Birthday Chimes";
+        if (melodyTimer) clearTimeout(melodyTimer);
+      }
+    });
+
+    /**
+     * 3. REALISTIC MULTI-LAYERED HTML5 CANVAS FIREWORKS & FLOATING HEARTS
+     */
+    const canvas = document.getElementById("fireworks-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let cw = (canvas.width = window.innerWidth);
+    let ch = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+    });
+
+    const fireworks = [];
+    const particles = [];
+    const floatingHearts = [];
+    const stardust = [];
+
+    const colorPalettes = [
+      ["#fbbf24", "#fde68a", "#ffffff"], // Royal Gold & Diamond
+      ["#38bdf8", "#0284c7", "#bae6fd"], // Royal Cyan & Sky
+      ["#34d399", "#10b981", "#a7f3d0"], // Emerald Glow
+      ["#f472b6", "#ec4899", "#fbcfe8"], // Romantic Rose
+      ["#fbbf24", "#38bdf8", "#f472b6", "#34d399"] // Grand Multicolor
+    ];
+
+    class FireworkRocket {
+      constructor(startX, startY, targetX, targetY, forceType = null) {
+        this.x = startX;
+        this.y = startY;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.forceType = forceType;
+
+        const angle = Math.atan2(targetY - startY, targetX - startX);
+        const distance = Math.hypot(targetX - startX, targetY - startY);
+        const speed = Math.max(9, Math.min(15, distance * 0.024));
+
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.trail = [];
+        this.palette = colorPalettes[Math.floor(Math.random() * colorPalettes.length)];
+        this.hueColor = this.palette[0];
+        this.arrived = false;
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 8) this.trail.shift();
+
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.04; // slight gravity drag on ascent
+
+        const distToTarget = Math.hypot(this.targetX - this.x, this.targetY - this.y);
+        if (distToTarget < 16 || this.vy >= 0) {
+          this.arrived = true;
+          explodeFirework(this.targetX, this.targetY, this.palette, this.forceType);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        if (this.trail.length > 0) {
+          ctx.moveTo(this.trail[0].x, this.trail[0].y);
+          for (let i = 1; i < this.trail.length; i++) {
+            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+          }
+        }
+        ctx.strokeStyle = this.hueColor;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class SparkParticle {
+      constructor(x, y, vx, vy, color, decay, size, twinkle = false, gravity = 0.045) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.color = color;
+        this.alpha = 1;
+        this.decay = decay;
+        this.size = size;
+        this.twinkle = twinkle;
+        this.gravity = gravity;
+        this.friction = 0.965;
+        this.history = [];
+      }
+
+      update() {
+        this.history.push({ x: this.x, y: this.y });
+        if (this.history.length > 4) this.history.shift();
+
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+        const flickerAlpha = this.twinkle && Math.random() < 0.35 ? this.alpha * 0.35 : this.alpha;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, flickerAlpha);
+
+        if (this.history.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(this.history[0].x, this.history[0].y);
+          ctx.lineTo(this.x, this.y);
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = this.size * 0.85;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function explodeFirework(x, y, palette, forceType = null) {
+      playFireworkPopSound();
+      const types = ["chrysanthemum", "willow", "heart", "ring"];
+      const burstType = forceType || types[Math.floor(Math.random() * types.length)];
+
+      // Flash glow at burst center
+      particles.push(new SparkParticle(x, y, 0, 0, "#ffffff", 0.09, 14, false, 0));
+
+      if (burstType === "heart") {
+        // Parametric heart-shaped firework burst
+        const count = 75;
+        for (let i = 0; i < count; i++) {
+          const t = (Math.PI * 2 * i) / count;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          const scale = 0.26 + Math.random() * 0.04;
+          const color = i % 2 === 0 ? "#f472b6" : "#fbbf24";
+          particles.push(new SparkParticle(x, y, hx * scale, hy * scale, color, 0.013, 2.5, true, 0.03));
+        }
+      } else if (burstType === "willow") {
+        // Long trailing golden/emerald willow embers
+        const count = 85;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6.5 + 1.5;
+          const color = palette[i % palette.length];
+          particles.push(new SparkParticle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, color, 0.009, 2.1, true, 0.065));
+        }
+      } else if (burstType === "ring") {
+        // Double concentric ring burst
+        const outerCount = 60;
+        const innerCount = 36;
+        for (let i = 0; i < outerCount; i++) {
+          const angle = (Math.PI * 2 * i) / outerCount;
+          const speed = 6.2;
+          particles.push(new SparkParticle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, palette[0], 0.014, 2.4, false, 0.04));
+        }
+        for (let i = 0; i < innerCount; i++) {
+          const angle = (Math.PI * 2 * i) / innerCount;
+          const speed = 3.4;
+          particles.push(new SparkParticle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, palette[1 % palette.length], 0.016, 2.2, true, 0.04));
+        }
+      } else {
+        // Classic multi-layered chrysanthemum
+        const count = 90;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 7 + 1.2;
+          const color = palette[Math.floor(Math.random() * palette.length)];
+          particles.push(new SparkParticle(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, color, 0.014 + Math.random() * 0.006, 2.3, true, 0.045));
+        }
+      }
+    }
+
+    function launchFireworkTo(tx, ty, forceType = null) {
+      const startX = cw * (0.2 + Math.random() * 0.6);
+      fireworks.push(new FireworkRocket(startX, ch, tx, ty, forceType));
+    }
+
+    function launchGrandSalvo(count = 7) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const tx = cw * (0.12 + Math.random() * 0.76);
+          const ty = ch * (0.12 + Math.random() * 0.36);
+          const type = i === Math.floor(count / 2) ? "heart" : null;
+          launchFireworkTo(tx, ty, type);
+        }, i * 240);
+      }
+    }
+
+    // Floating Glowing Hearts & Stardust Background
+    function initAmbientElements() {
+      for (let i = 0; i < 45; i++) {
+        stardust.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: Math.random() * 1.8 + 0.5,
+          alpha: Math.random() * 0.7 + 0.2,
+          speedY: Math.random() * 0.25 + 0.08,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    initAmbientElements();
+
+    function spawnFloatingHeart() {
+      const heartColors = ["rgba(56, 189, 248, 0.45)", "rgba(244, 114, 182, 0.45)", "rgba(251, 191, 36, 0.42)", "rgba(52, 211, 153, 0.42)"];
+      floatingHearts.push({
+        x: Math.random() * cw,
+        y: ch + 25,
+        size: Math.random() * 13 + 9,
+        speedY: Math.random() * 1.1 + 0.55,
+        swayAmp: Math.random() * 0.9 + 0.3,
+        swayFreq: Math.random() * 0.025 + 0.01,
+        angle: Math.random() * Math.PI * 2,
+        color: heartColors[Math.floor(Math.random() * heartColors.length)]
+      });
+    }
+
+    function drawGlowingHeart(x, y, size, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      const topH = size * 0.3;
+      ctx.moveTo(x, y + topH);
+      ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topH);
+      ctx.bezierCurveTo(x - size / 2, y + (size + topH) / 2, x, y + (size + topH) / 1.4, x, y + size);
+      ctx.bezierCurveTo(x, y + (size + topH) / 1.4, x + size / 2, y + (size + topH) / 2, x + size / 2, y + topH);
+      ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Main 60FPS Animation Loop
+    let lastAutoLaunch = 0;
+    function animate(timestamp) {
+      // Smooth motion trail fade without hiding background gradient
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.globalCompositeOperation = "lighter";
+
+      // Draw twinkling stardust
+      stardust.forEach((s) => {
+        s.y -= s.speedY;
+        s.phase += 0.03;
+        if (s.y < -5) {
+          s.y = ch + 5;
+          s.x = Math.random() * cw;
+        }
+        const twinkle = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+        ctx.save();
+        ctx.globalAlpha = twinkle;
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Spawn & update floating hearts
+      if (floatingHearts.length < 18 && Math.random() < 0.04) {
+        spawnFloatingHeart();
+      }
+      for (let i = floatingHearts.length - 1; i >= 0; i--) {
+        const h = floatingHearts[i];
+        h.y -= h.speedY;
+        h.angle += h.swayFreq;
+        h.x += Math.sin(h.angle) * h.swayAmp;
+        drawGlowingHeart(h.x, h.y, h.size, h.color);
+        if (h.y < -35) floatingHearts.splice(i, 1);
+      }
+
+      // Autonomous periodic fireworks
+      if (timestamp - lastAutoLaunch > 1550) {
+        lastAutoLaunch = timestamp;
+        const tx = cw * (0.15 + Math.random() * 0.7);
+        const ty = ch * (0.14 + Math.random() * 0.34);
+        launchFireworkTo(tx, ty);
+      }
+
+      // Update & draw rockets
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        fireworks[i].update();
+        fireworks[i].draw();
+        if (fireworks[i].arrived) fireworks.splice(i, 1);
+      }
+
+      // Update & draw explosion sparks
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) particles.splice(i, 1);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    /**
+     * 4. INTERACTIVE USER CONTROLS
+     */
+    // Click or tap anywhere on the canvas to launch a firework directly there
+    canvas.addEventListener("pointerdown", (e) => {
+      launchFireworkTo(e.clientX, e.clientY);
+    });
+
+    // Blow out candle & reveal hidden wish note
+    const flameEl = document.getElementById("candle-flame");
+    const secretNoteEl = document.getElementById("secret-note");
+    const wishBtn = document.getElementById("btn-wish");
+    const cakeTrigger = document.getElementById("cake-trigger");
+
+    function triggerWishCelebration() {
+      flameEl.classList.add("blown-out");
+      secretNoteEl.classList.add("revealed");
+      wishBtn.innerHTML = "উইশ সম্পন্ন হয়েছে! শুভ জন্মদিন 🎉";
+      launchGrandSalvo(9);
+    }
+
+    wishBtn.addEventListener("click", triggerWishCelebration);
+    cakeTrigger.addEventListener("click", () => {
+      if (flameEl.classList.contains("blown-out")) {
+        flameEl.classList.remove("blown-out");
+        wishBtn.innerHTML = "মোমবাতি নেভাও ও উইশ করো 🕯️";
+      } else {
+        triggerWishCelebration();
+      }
+    });
+
+    // Grand Fireworks Show button
+    document.getElementById("btn-fireworks").addEventListener("click", () => {
+      launchGrandSalvo(8);
+    });
+
+    // Next Bengali Love Quote button
+    document.getElementById("btn-next-quote").addEventListener("click", () => {
+      cycleLoveQuote();
+      launchFireworkTo(cw * (0.25 + Math.random() * 0.5), ch * 0.24, "heart");
+    });
+
+    // Start animation & opening celebratory salvo on window load
+    window.onload = function () {
+      requestAnimationFrame(animate);
+      setTimeout(() => launchGrandSalvo(5), 350);
+    };
+  </script>
+</body>
+</html>
